@@ -7,10 +7,27 @@ from dotenv import load_dotenv
 
 load_dotenv()
 documents = {
-     "doc1" : {
-         "title" : "Einführung in die Verfahrenstechnik",
-         "path" : "sources/ZOGG-noch-kürzer.pdf"
-     }
+
+    "doc1" : {
+             "title" : "Apparate",
+             "path" : "sources/Apparate.pdf"
+         },
+    "doc2" : {
+             "title" : "ApparateBetrieb",
+             "path" : "sources/ApparateBetrieb.pdf"
+         },
+    "doc3" : {
+             "title" : "Beanspruchungsarten",
+             "path" : "sources/Beanspruchungsarten.pdf"
+         },
+    "doc4" : {
+             "title" : "Teilchen",
+             "path" : "sources/Teilchen.pdf"
+         },
+    "doc5" : {
+             "title" : "Teilchengrößen",
+             "path" : "sources/Teilchengrößen.pdf"
+         }
  }
 # # PDF laden
 pages = []
@@ -34,7 +51,7 @@ text_splitter = RecursiveCharacterTextSplitter(
  )
 #
 # # Vektordatenbank einrichten und Kollektion erstellen
-client = chromadb.PersistentClient(path="./chroma_neu")
+client = chromadb.PersistentClient(path="chroma_neu")
 emb = embedding_functions.SentenceTransformerEmbeddingFunction(
     model_name="jinaai/jina-embeddings-v2-base-de",
     device="cpu",

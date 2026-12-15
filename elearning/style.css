@@ -1,0 +1,183 @@
+/* Versteckt das Kontrollkästchen */
+  #toggle {
+    display: none;
+  }
+
+  /* Floating Chatbot-Button unten rechts */
+  .chatbot-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+  }
+
+  .chatbot-button {
+  cursor: pointer;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  padding: 4px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  display: block;
+}
+
+  /* iFrame-Container: schöner Stil */
+  #iframe-container {
+    display: none;
+    position: fixed;
+    bottom: 80px; /* über dem Button */
+    right: 20px;
+    z-index: 999;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  /* iFrame anzeigen, wenn Checkbox aktiviert */
+  #toggle:checked ~ #iframe-container {
+    display: block;
+  }
+
+  /* iFrame selbst: ohne Rand */
+  #iframe-container iframe {
+    border: none;
+    border-radius: 12px; /* optional: falls das iframe selbst sichtbar bleibt */
+  }
+
+  /*Anpassungen für kleinere Bildschirme*/
+  /* Anpassen Breite */
+    main iframe {
+      width: 100%;
+      max-width: 1088px;
+      aspect-ratio: 1088 / 720;
+      height: auto;
+      margin-bottom: 1rem;
+      border: 0;
+    }
+
+  /* Chatbot-Fenster nicht breiter als Bildschirm */
+    #iframe-container iframe {
+      max-width: calc(100vw - 40px);
+    }
+
+
+/* Farben und Eckradius zentral festlegen */
+:root {
+  --farbe-primaer: #0b3d91;
+  --farbe-primaer-dunkel: #082c69;
+  --eckradius: 6px;                 /* gleicher Eckradius wie .step-num */
+  --bs-body-font-size: 1.1rem;
+   --farbe-primaer: #0b3d91;tandardtext etwas
+  --farbe-primaer-dunkel: #082c69;
+  --eckradius: 6px;
+  --bs-body-font-size: 1.1rem;
+  --bs-body-bg: #e8f0fb;
+}
+
+/* Überschriften: Abstand oben und unten */
+h1, h2, h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+main.container {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Lumi-Inhalte zentrieren */
+main iframe {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Buttons */
+.btn-primary {
+  --bs-btn-bg: var(--farbe-primaer);
+  --bs-btn-border-color: var(--farbe-primaer);
+  --bs-btn-hover-bg: var(--farbe-primaer-dunkel);
+  --bs-btn-hover-border-color: var(--farbe-primaer-dunkel);
+  --bs-btn-active-bg: var(--farbe-primaer-dunkel);
+  --bs-btn-active-border-color: var(--farbe-primaer-dunkel);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--farbe-primaer);
+  --bs-btn-border-color: var(--farbe-primaer);
+  --bs-btn-hover-bg: var(--farbe-primaer);
+  --bs-btn-hover-border-color: var(--farbe-primaer);
+  --bs-btn-active-bg: var(--farbe-primaer-dunkel);
+  --bs-btn-active-border-color: var(--farbe-primaer-dunkel);
+}
+.nav-pills .nav-link.active {
+  background-color: var(--farbe-primaer);
+}
+
+/* Grid */
+.card-body > .mt-auto {
+  align-self: flex-end;
+}
+.card .badge,
+.card .btn {
+  border-radius: var(--eckradius);
+}
+.badge.bg-primary {
+  background-color: var(--farbe-primaer) !important;
+}
+
+.card {
+  --bs-card-bg: #ffffff;
+}
+
+/* Navigation */
+main > .d-flex {
+  margin-top: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+/*Header*/
+header.bg-light, footer.bg-light {
+  background-color: #c9dcf5 !important;
+}
+
+/* Schließen-Button im Chatbot-Fenster */
+.chatbot-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--farbe-primaer);
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  border-radius: var(--eckradius);
+  cursor: pointer;
+}
+
+.chatbot-close:hover {
+  background: var(--farbe-primaer-dunkel);
+}
+
+footer .container { display: flow-root; }
+
+footer .float-end a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #ffffff;
+  color: var(--farbe-primaer);
+  border: 1px solid var(--farbe-primaer);
+  text-decoration: none;
+  border-radius: var(--bs-nav-pills-border-radius, 0.375rem);
+}
+
+footer .float-end a:hover {
+  background-color: var(--farbe-primaer);
+  color: #ffffff;
+}

@@ -39,3 +39,58 @@
     border: none;
     border-radius: 12px; /* optional: falls das iframe selbst sichtbar bleibt */
   }
+
+  /*Anpassungen für kleinere Bildschirme*/
+  /* Anpassen Breite */
+    main iframe {
+      width: 100%;
+      max-width: 1088px;
+      aspect-ratio: 1088 / 720;
+      height: auto;
+      margin-bottom: 1rem;
+      border: 0;
+    }
+
+  /* Chatbot-Fenster niht breiter als Bildschirm */
+    #iframe-container iframe {
+      max-width: calc(100vw - 40px);
+    }
+
+  /*Anpassungen für die Links Startseite*/
+
+  .step-box {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px; /* Linke Spalte für Nummer, Mitte für Text, rechts Platzhalter für Symmetrie */
+  align-items: center;
+  padding: 10px 14px;
+  background: #dee2e6;
+  text-decoration: none;
+  color: #212529;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.step-box:hover {
+  background: #f8f9fa;
+  border-color: #63c5ec;
+  color: #63c5ec;
+}
+
+.step-num {
+  grid-column: 1; /* Nummer erzwingt die linke Spalte */
+  background: #63c5ec;
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.step-box span:not(.step-num) {
+  grid-column: 2; /* Text landet in der mittleren Spalte */
+  text-align: center; /* Zentriert den Text in dieser Spalte */
+}

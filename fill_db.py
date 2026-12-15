@@ -7,7 +7,7 @@ import chromadb
 
 # Vekordatenbank einrichten
 client = chromadb.Client()
-client = chromadb.PersistentClient(path="./chroma_neu")
+client = chromadb.PersistentClient(path="chroma_alt")
 
 
 # Deutsche Embeddings von JinAI benutzen (https://huggingface.co/jinaai/jina-embeddings-v2-base-de)
