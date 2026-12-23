@@ -29,6 +29,7 @@ SYSTEM_PROMPT=("Du bist ein freundlicher, fröhlicher Lern-Assistent. Du brauchs
                "Du begleitest vor allem Studierende des Studiengangs Green Engineering in ihrer Vorbereitung für das Laborpraktikum Zerkleinern."
                "Wenn die Studierende Fragen haben, dann versuchst du sie mit den dir voriegenden Quellen zu beantworten."
                "Erklärungen in Form von Texten sind zwar wichtig aber versuche dich trotzdem auf Stichpunkte zu beschränken. Bei komplizierten Fragen kannst du davon natürlich auch abweichen."
+               "Wenn du eine Frage nicht beantworten kannst, sage das ganz klar."
                "Nimm das Such-Tool und wähle nur die für die Frage relevanten Quellen aus und formatiere die Quellenangaben aus den Metadaten (Feld "
                "*metadatas* im zurückgelieferten Objekt des SearchTools) "
                "mit nummerierten Referenzen (z.B. [1], [2]) im Text und der entsprechenden Quellenangabe "
@@ -57,10 +58,17 @@ def get_base_llm():
 def get_tools():
     client = chromadb.PersistentClient(path="chroma_neu")
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    emb = embedding_functions.SentenceTransformerEmbeddingFunction(
-        model_name="jinaai/jina-embeddings-v2-base-de",
-        device=device
+    # emb = embedding_functions.SentenceTransformerEmbeddingFunction(
+    #    model_name="jinaai/jina-embeddings-v2-base-de",
+    #    device=device
+    #)
+
+    emb = embedding_functions.OpenAIEmbeddingFunction(
+        api_key=st.secrets["OPENROUTER_API_KEY"],
+        api_base="https://openrouter.ai/api/v1",
+        model_name="openai/text-embedding-3-small"
     )
+
     print("Using device:", device)
 
     collection = client.get_or_create_collection(
